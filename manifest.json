@@ -1,27 +1,84 @@
 {
   "format": 1,
-  "update": 1,
+  "update": 2,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
   ],
-  "mods": [],
+  "mods": [
+    {
+      "id": "quickgrapple",
+      "version": "1.1.0",
+      "name": "Quick Grapple",
+      "about": "",
+      "optional": false,
+      "file": "quickgrapple-1.1.0.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/quickgrapple-1.1.0/quickgrapple-1.1.0.jar",
+      "sha256": "6851eed858ff82207400a40da98b9116f4b839b2d4e5ae7d4bf1a623a6d4fa3b",
+      "replaces": [
+        "quickgrapple-*.jar"
+      ]
+    },
+    {
+      "id": "updatenotice",
+      "version": "1.0.0",
+      "name": "Update Notice",
+      "about": "",
+      "optional": false,
+      "file": "updatenotice-1.0.0.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/updatenotice-1.0.0/updatenotice-1.0.0.jar",
+      "sha256": "a6e08283fcd61f246a9258d36349da7c2109fbdef14095a5a8c027d709351474",
+      "replaces": [
+        "updatenotice-*.jar"
+      ]
+    }
+  ],
   "configs": [
     {
       "name": "Quark quick stack and favorites",
       "file": "config/quark.cfg",
       "set": [
-        { "path": "management|Chest buttons", "value": "true" },
-        { "path": "management|Store to chests", "value": "true" },
-        { "path": "management|Ctrl-click an item to favorite it. Favorited items aren't stored by the other features here", "value": "true" },
-        { "path": "management|store to chests|Invert button", "value": "true" },
-        { "path": "management|chest buttons|deposit|Enabled", "value": "true" },
-        { "path": "management|chest buttons|smart_deposit|Enabled", "value": "true" },
-        { "path": "management|chest buttons|restock|Enabled", "value": "true" },
-        { "path": "management|chest buttons|extract|Enabled", "value": "true" }
+        {
+          "path": "management|Chest buttons",
+          "value": "true"
+        },
+        {
+          "path": "management|Store to chests",
+          "value": "true"
+        },
+        {
+          "path": "management|Ctrl-click an item to favorite it. Favorited items aren't stored by the other features here",
+          "value": "true"
+        },
+        {
+          "path": "management|store to chests|Invert button",
+          "value": "true"
+        },
+        {
+          "path": "management|chest buttons|deposit|Enabled",
+          "value": "true"
+        },
+        {
+          "path": "management|chest buttons|smart_deposit|Enabled",
+          "value": "true"
+        },
+        {
+          "path": "management|chest buttons|restock|Enabled",
+          "value": "true"
+        },
+        {
+          "path": "management|chest buttons|extract|Enabled",
+          "value": "true"
+        }
       ],
       "addToList": [
-        { "path": "management|chest buttons|Dropoff Enabled Blocks", "items": ["quark:custom_chest", "quark:custom_chest_trap"] }
+        {
+          "path": "management|chest buttons|Dropoff Enabled Blocks",
+          "items": [
+            "quark:custom_chest",
+            "quark:custom_chest_trap"
+          ]
+        }
       ]
     }
   ]
