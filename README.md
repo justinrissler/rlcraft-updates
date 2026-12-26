@@ -34,7 +34,13 @@ changes in the `config` files by hand.
 
 ## For the server owner
 
-To send players a new mod or version, build and test it, then:
+To try a build on this PC first, through the same updater but without sending it to anyone:
+
+```powershell
+python tools/try_mod.py path\to\mod-1.2.3.jar
+```
+
+To send players a new mod or version:
 
 ```powershell
 python tools/publish_mod.py path\to\mod-1.2.3.jar
