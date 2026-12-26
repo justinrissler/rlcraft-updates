@@ -76,7 +76,7 @@ class Case(unittest.TestCase):
         self.source = self.root / "source"
         self.source.mkdir()
         self.manifest = json.loads((ROOT / "manifest.json").read_text("utf-8"))
-        self.manifest["mods"] = []
+        self.manifest.update(mods=[], update=1)
         self.game = self.make_profile("Our server")
 
     def make_profile(self, name, parent="curseforge/minecraft/Instances", quark=QUARK):
