@@ -1,0 +1,55 @@
+# RLCraft player updates
+
+Keeps your RLCraft profile up to date with the extra mods and settings for our server. Works on Windows with CurseForge
+or Prism Launcher.
+
+## How to update
+
+1. Close Minecraft.
+2. Download **[Update-RLCraft.cmd](https://github.com/justinrissler/rlcraft-updates/releases/download/updater/Update-RLCraft.cmd)**
+   and keep it somewhere handy. You only download it once.
+3. Double-click it. Windows may warn you because it came from the internet. To continue, choose **Run**, or
+   **More info** and then **Run anyway**.
+4. The first time, type the number of the profile you use for our server.
+
+Do the same whenever the server tells you in chat that you have updates.
+
+## What it does
+
+- Installs or updates the mods in [manifest.json](manifest.json), and changes the settings listed there. If you change
+  one of those settings yourself, the next update sets it back.
+- Leaves your other mods, settings, worlds and keys alone.
+- Checks every download before it changes anything. Old files are moved to the `updater-backup` folder in your profile.
+- Always runs the newest version of [updater.ps1](updater.ps1), which you can read here.
+
+If a modpack update removes something, run the updater again. The server may not notice that by itself.
+
+**What you get now:** a key for your grappling hook (Left Alt, works from anywhere in your inventory or a worn tool
+belt), quick stack and favorites buttons, and the chat message about updates.
+
+**On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
+changes in the `config` files by hand.
+
+**If something goes wrong:** send a picture of the updater's window to the server owner.
+
+## For the server owner
+
+To send players a new mod or version, build and test it, then:
+
+```powershell
+python tools/publish_mod.py path\to\mod-1.2.3.jar
+```
+
+It uploads the jar as a release and edits `manifest.json`. Run the tests, then commit and push; that push is what sends
+it to players. GitHub can take five minutes to show it.
+
+- **A settings change:** add it to `configs` in `manifest.json` and raise `update` by one. A setting's `path` is its
+  sections and name, joined by `|`.
+- **Optional mods:** add `--optional --about "What it does."`, and each player is asked once.
+- **Other people's mods:** don't upload them unless their license allows it. Add an entry with the official download
+  address instead.
+- **Players' first download, `Update-RLCraft.cmd`:** it only fetches and runs `updater.ps1`, so it should rarely change.
+  If it does, run `gh release upload updater Update-RLCraft.cmd --clobber`; players have to download it again.
+- **Everything here is public.** Never add passwords, the server's address or its files.
+
+Test with `python tests/test_updater.py`. It uses throwaway profiles and takes a few seconds.

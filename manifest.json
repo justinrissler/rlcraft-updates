@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "update": 1,
+  "profileNeeds": [
+    "config/quark.cfg",
+    "mods/grapplemod-1.12.2-*.jar"
+  ],
+  "mods": [],
+  "configs": [
+    {
+      "name": "Quark quick stack and favorites",
+      "file": "config/quark.cfg",
+      "set": [
+        { "path": "management|Chest buttons", "value": "true" },
+        { "path": "management|Store to chests", "value": "true" },
+        { "path": "management|Ctrl-click an item to favorite it. Favorited items aren't stored by the other features here", "value": "true" },
+        { "path": "management|store to chests|Invert button", "value": "true" },
+        { "path": "management|chest buttons|deposit|Enabled", "value": "true" },
+        { "path": "management|chest buttons|smart_deposit|Enabled", "value": "true" },
+        { "path": "management|chest buttons|restock|Enabled", "value": "true" },
+        { "path": "management|chest buttons|extract|Enabled", "value": "true" }
+      ],
+      "addToList": [
+        { "path": "management|chest buttons|Dropoff Enabled Blocks", "items": ["quark:custom_chest", "quark:custom_chest_trap"] }
+      ]
+    }
+  ]
+}
