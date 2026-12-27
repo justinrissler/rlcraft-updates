@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 3,
+  "update": 4,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -91,6 +91,16 @@
             "quark:custom_chest",
             "quark:custom_chest_trap"
           ]
+        }
+      ]
+    },
+    {
+      "name": "Open your worn backpack with a key",
+      "file": "config/wearablebackpacks.cfg",
+      "set": [
+        {
+          "path": "general|server|Enable Self Interaction",
+          "value": "true"
         }
       ]
     }

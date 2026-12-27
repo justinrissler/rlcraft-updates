@@ -67,6 +67,22 @@ for _old in ('B:"Chest buttons"', 'other features here"', 'B:"Store to chests"',
 QUARK_DONE = QUARK_DONE.replace("B:Enabled=false", "B:Enabled=true", 3).replace(
     "minecraft:chest\n", "minecraft:chest\n            quark:custom_chest\n            quark:custom_chest_trap\n")
 
+BACKPACKS = '''general {
+    server {
+        B:"Enable Machine Interaction"=false
+
+        # If enabled, allows players to open their own equipped backpack
+        B:"Enable Self Interaction"=false
+    }
+
+    client {
+        B:"Enable Self Interaction"=false
+    }
+}
+'''
+BACKPACKS_DONE = BACKPACKS.replace('Self Interaction"=false', 'Self Interaction"=true', 1)
+CONFIGS = ["config/quark.cfg", "config/wearablebackpacks.cfg"]
+
 
 class Case(unittest.TestCase):
     def setUp(self):
@@ -86,6 +102,7 @@ class Case(unittest.TestCase):
         (game / "mods/grapplemod-1.12.2-v12.3.jar").write_bytes(b"grapple")
         (game / "mods/other-1.0.jar").write_bytes(b"other")
         (game / "config/quark.cfg").write_bytes(quark.encode("latin-1"))
+        (game / "config/wearablebackpacks.cfg").write_bytes(BACKPACKS.encode())
         return game
 
     def add_mod(self, version="1.0.1", name="testmod", **extra):
@@ -132,15 +149,16 @@ class UpdaterTest(Case):
         self.assertIn("Done.", out)
         self.assertEqual(self.jars(), ["grapplemod-1.12.2-v12.3.jar", "other-1.0.jar", "testmod-1.0.1.jar"])
         self.assertEqual(self.quark(), QUARK_DONE)
+        self.assertEqual((self.game / "config/wearablebackpacks.cfg").read_bytes(), BACKPACKS_DONE.encode())
         self.assertEqual(self.marker(), "1")
-        self.assertEqual(self.backups(), ["config/quark.cfg"])
+        self.assertEqual(self.backups(), CONFIGS)
         # The second run remembers the profile and changes nothing
         out = self.run_updater("")
         self.assertIn("already up to date", out)
         self.manifest["update"] = 12
         self.run_updater("")
         self.assertEqual(self.marker(), "12")
-        self.assertEqual(self.backups(), ["config/quark.cfg"])
+        self.assertEqual(self.backups(), CONFIGS)
 
     def test_replaces_old_versions_only(self):
         for name in ("testmod-1.0.0.jar", "testmod-0.9.jar", "testmodextra-1.jar", "testmod-0.1.jar.disabled"):
@@ -149,7 +167,7 @@ class UpdaterTest(Case):
         self.run_updater(profile=self.game)
         self.assertEqual(self.jars(), ["grapplemod-1.12.2-v12.3.jar", "other-1.0.jar", "testmod-0.1.jar.disabled",
                                        "testmod-1.0.1.jar", "testmodextra-1.jar"])
-        self.assertEqual(self.backups(), ["config/quark.cfg", "mods/testmod-0.9.jar", "mods/testmod-1.0.0.jar"])
+        self.assertEqual(self.backups(), CONFIGS + ["mods/testmod-0.9.jar", "mods/testmod-1.0.0.jar"])
 
     def test_removes_duplicate_when_new_version_is_there(self):
         self.add_mod()
