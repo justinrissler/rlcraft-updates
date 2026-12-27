@@ -25,7 +25,9 @@ Do the same whenever the server tells you in chat that you have updates.
 If a modpack update removes something, run the updater again. The server may not notice that by itself.
 
 **What you get now:** a key for your grappling hook (Left Alt, works from anywhere in your inventory or a worn tool
-belt), quick stack and favorites buttons, and the chat message about updates.
+belt), quick stack and favorites buttons, the chat message about updates, and the Warrior, a companion who follows you and
+comments on what happens. Call him with a Dragon Orb: an ender pearl in the middle, gold ingots on the four sides and
+glowstone dust in the corners. He only appears once the server has the mod too.
 
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
