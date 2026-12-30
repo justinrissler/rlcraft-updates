@@ -28,7 +28,8 @@ If a modpack update removes something, run the updater again. The server may not
 belt), a key to open the backpack you're wearing (End, unless you changed it), quick stack and favorites buttons, the chat
 message about updates, and the Warrior, a companion who follows you and comments on what happens. Call him with a Dragon
 Orb: an ender pearl in the middle, gold ingots on the four sides and glowstone dust in the corners. He only appears once
-the server has the mod too.
+the server has the mod too. There is also the Large Backpack, with 54 slots instead of 36: a normal backpack in the middle,
+diamonds on the four sides and dragon bones in the corners.
 
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
