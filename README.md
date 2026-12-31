@@ -31,6 +31,10 @@ Orb: an ender pearl in the middle, gold ingots on the four sides and glowstone d
 the server has the mod too. There is also the Large Backpack, with 54 slots instead of 36: a normal backpack in the middle,
 diamonds on the four sides and dragon bones in the corners.
 
+The Season Dial is a grandfather clock that speeds up the current season until it ends. It works once the server has the mod
+too. Your recipe book (JEI) shows how to make it, and its tooltip says which item starts it in each season. Look at it to see
+the season and the time left.
+
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
 

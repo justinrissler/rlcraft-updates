@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 5,
+  "update": 6,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -56,6 +56,19 @@
       "sha256": "ea9d69614919cd2ad3273387ad1edaaec7f5e11018402ebea88337e24aa84440",
       "replaces": [
         "largebackpack-*.jar"
+      ]
+    },
+    {
+      "id": "seasondial",
+      "version": "1.1.0",
+      "name": "Season Dial",
+      "about": "",
+      "optional": false,
+      "file": "seasondial-1.1.0.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/seasondial-1.1.0/seasondial-1.1.0.jar",
+      "sha256": "ced44d09484c893288aca3a004744c1d495e37d7410b5571b073365014a5df3a",
+      "replaces": [
+        "seasondial-*.jar"
       ]
     }
   ],
