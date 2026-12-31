@@ -35,6 +35,9 @@ The Season Dial is a grandfather clock that speeds up the current season until i
 too. Your recipe book (JEI) shows how to make it, and its tooltip says which item starts it in each season. Look at it to see
 the season and the time left.
 
+Terra Music plays the Terraria soundtrack to match where you are and what you're fighting. The updater keeps the mod itself
+up to date. The music files aren't included: they stay in the `music` folder of your profile, which the updater never touches.
+
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
 

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 6,
+  "update": 7,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -69,6 +69,19 @@
       "sha256": "ced44d09484c893288aca3a004744c1d495e37d7410b5571b073365014a5df3a",
       "replaces": [
         "seasondial-*.jar"
+      ]
+    },
+    {
+      "id": "terramusic",
+      "version": "0.6.10",
+      "name": "Terra Music",
+      "about": "",
+      "optional": false,
+      "file": "terramusic-0.6.10.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/terramusic-0.6.10/terramusic-0.6.10.jar",
+      "sha256": "55d4d720eccf00aa37002718041dc4669d381d311b725d8bbee4818f194c6f29",
+      "replaces": [
+        "terramusic-*.jar"
       ]
     }
   ],
