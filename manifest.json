@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 8,
+  "update": 9,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -95,6 +95,19 @@
       "sha256": "b86e6134ab394ff2730b1d6475eb7ff8b01cdec0ddb529ac16d1756dda59f006",
       "replaces": [
         "terrasounds-*.jar"
+      ]
+    },
+    {
+      "id": "simpletomb",
+      "version": "1.12.2-1.0.0",
+      "name": "Simple Tomb",
+      "about": "",
+      "optional": false,
+      "file": "simpletomb-1.12.2-1.0.0.jar",
+      "url": "https://edge.forgecdn.net/files/3024/234/simpletomb-1.12.2-1.0.0.jar",
+      "sha256": "6a71bc2327eb6856c24cfcefc2e1f8ca5f26bb7782e3acd058e9be4d8c58fa9b",
+      "replaces": [
+        "simpletomb-*.jar"
       ]
     }
   ],

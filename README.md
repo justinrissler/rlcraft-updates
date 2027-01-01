@@ -41,6 +41,9 @@ up to date. The music files aren't included: they stay in the `music` folder of 
 Terra Sounds plays Terraria's sound effects for mining, fighting, doors, menus and more. It reads them from your own Terraria
 install (Steam or GOG), so nothing changes if it can't find Terraria's sounds.
 
+Simple Tomb keeps your items in a grave when you die. You can't join our server without it, so the updater installs it from
+its official CurseForge download.
+
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
 
