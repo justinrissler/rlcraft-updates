@@ -38,6 +38,9 @@ the season and the time left.
 Terra Music plays the Terraria soundtrack to match where you are and what you're fighting. The updater keeps the mod itself
 up to date. The music files aren't included: they stay in the `music` folder of your profile, which the updater never touches.
 
+Terra Sounds plays Terraria's sound effects for mining, fighting, doors, menus and more. It reads them from your own Terraria
+install (Steam or GOG), so nothing changes if it can't find Terraria's sounds.
+
 **On Mac or Linux:** put the jars linked in [manifest.json](manifest.json) in your `mods` folder, and make the listed
 changes in the `config` files by hand.
 

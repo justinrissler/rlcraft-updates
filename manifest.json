@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 7,
+  "update": 8,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -82,6 +82,19 @@
       "sha256": "55d4d720eccf00aa37002718041dc4669d381d311b725d8bbee4818f194c6f29",
       "replaces": [
         "terramusic-*.jar"
+      ]
+    },
+    {
+      "id": "terrasounds",
+      "version": "0.5.2",
+      "name": "Terra Sounds",
+      "about": "",
+      "optional": false,
+      "file": "terrasounds-0.5.2.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/terrasounds-0.5.2/terrasounds-0.5.2.jar",
+      "sha256": "b86e6134ab394ff2730b1d6475eb7ff8b01cdec0ddb529ac16d1756dda59f006",
+      "replaces": [
+        "terrasounds-*.jar"
       ]
     }
   ],
