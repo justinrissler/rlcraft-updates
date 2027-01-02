@@ -149,7 +149,8 @@ function Test-GameRunning([string]$Game) {
 
 # ---------- Settings files ----------
 
-# Edits a Forge config file. Returns the new text and what changed, or what it could not find.
+# Edits a Forge config file. Returns the new text and what changed, or what it could not find. A setting that has "add", its
+# type letter, is added if it isn't there yet. The game puts it in its place the next time it starts.
 function Edit-ConfigText([string]$Text, $Config) {
     $output = New-Object Text.StringBuilder
     $sections = New-Object 'Collections.Generic.List[string]'
@@ -198,6 +199,17 @@ function Edit-ConfigText([string]$Text, $Config) {
             $sections.RemoveAt($sections.Count - 1)
         }
         [void]$output.Append($line)
+    }
+    $ending = if ($Text.Contains("`r`n")) { "`r`n" } else { "`n" }
+    foreach ($wanted in $Config.set) {
+        if (-not $wanted.add -or $seen -ccontains $wanted.path) { continue }
+        $names = $wanted.path.Split('|')
+        if ($output.Length -and $output[$output.Length - 1] -ne "`n") { [void]$output.Append($ending) }
+        for ($i = 0; $i -lt $names.Count - 1; $i++) { [void]$output.Append((' ' * 4 * $i) + "`"$($names[$i])`" {$ending") }
+        [void]$output.Append((' ' * 4 * $i) + "$($wanted.add):`"$($names[-1])`"=$($wanted.value)$ending")
+        for ($i--; $i -ge 0; $i--) { [void]$output.Append((' ' * 4 * $i) + "}$ending") }
+        $seen += $wanted.path
+        $changes += "$($wanted.path -replace '^[^|]*\|' -replace '\|', ' > ') is now $($wanted.value)"
     }
     $missing = @(@($Config.set) + @($Config.addToList) | Where-Object { $_ -and $seen -cnotcontains $_.path } | ForEach-Object { $_.path })
     [pscustomobject]@{ Text = $output.ToString(); Changes = $changes; Missing = $missing }
@@ -275,11 +287,12 @@ function Invoke-Main {
     $problems = @()
     $configPlans = @(foreach ($config in $manifest.configs) {
         $file = Join-Path $game $config.file.Replace('/', '\')
-        if (-not (Test-Path -LiteralPath $file)) { $problems += "$($config.name): $($config.file) is missing"; continue }
-        $before = $Latin1.GetString([IO.File]::ReadAllBytes($file))
+        $exists = Test-Path -LiteralPath $file
+        if (-not $exists -and ($config.addToList -or @($config.set | Where-Object { -not $_.add }).Count)) { $problems += "$($config.name): $($config.file) is missing"; continue }
+        $before = if ($exists) { $Latin1.GetString([IO.File]::ReadAllBytes($file)) } else { '' }
         $edit = Edit-ConfigText $before $config
         if ($edit.Missing.Count) { $problems += "$($config.name): $($config.file) has no setting called $($edit.Missing -join '; ')"; continue }
-        if ($edit.Text -cne $before) { [pscustomobject]@{ Config = $config; File = $file; Text = $edit.Text; Changes = $edit.Changes } }
+        if ($edit.Text -cne $before) { [pscustomobject]@{ Config = $config; File = $file; Exists = $exists; Text = $edit.Text; Changes = $edit.Changes } }
     })
 
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -307,9 +320,14 @@ function Invoke-Main {
         foreach ($plan in $configPlans) {
             $file = $plan.File
             $to = Join-Path $backup $plan.Config.file.Replace('/', '\')
-            [void][IO.Directory]::CreateDirectory((Split-Path $to))
-            [IO.File]::Copy($file, $to)
-            $undo.Push({ [IO.File]::Copy($to, $file, $true) }.GetNewClosure())
+            if ($plan.Exists) {
+                [void][IO.Directory]::CreateDirectory((Split-Path $to))
+                [IO.File]::Copy($file, $to)
+                $undo.Push({ [IO.File]::Copy($to, $file, $true) }.GetNewClosure())
+            } else {
+                [void][IO.Directory]::CreateDirectory((Split-Path $file))
+                $undo.Push({ [IO.File]::Delete($file) }.GetNewClosure())
+            }
             [IO.File]::WriteAllBytes($file, $Latin1.GetBytes($plan.Text))
         }
     } catch {

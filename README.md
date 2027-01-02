@@ -67,7 +67,7 @@ It uploads the jar as a release and edits `manifest.json`. Run the tests, then c
 it to players. GitHub can take five minutes to show it.
 
 - **A settings change:** add it to `configs` in `manifest.json` and raise `update` by one. A setting's `path` is its
-  sections and name, joined by `|`.
+  sections and name, joined by `|`. If players may not have the setting yet, add its type letter, such as `"add": "S"`.
 - **Optional mods:** add `--optional --about "What it does."`, and each player is asked once.
 - **Other people's mods:** don't upload them unless their license allows it. Add an entry with the official download
   address instead.
