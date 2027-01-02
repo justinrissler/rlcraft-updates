@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 10,
+  "update": 11,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -47,13 +47,13 @@
     },
     {
       "id": "largebackpack",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Large Backpack",
       "about": "",
       "optional": false,
-      "file": "largebackpack-1.0.0.jar",
-      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/largebackpack-1.0.0/largebackpack-1.0.0.jar",
-      "sha256": "ea9d69614919cd2ad3273387ad1edaaec7f5e11018402ebea88337e24aa84440",
+      "file": "largebackpack-1.0.1.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/largebackpack-1.0.1/largebackpack-1.0.1.jar",
+      "sha256": "4f18498e88f751d16e1ffd03156fbd63419a15a58a73b43dc2931c7b7d457e78",
       "replaces": [
         "largebackpack-*.jar"
       ]
