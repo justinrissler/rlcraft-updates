@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 9,
+  "update": 10,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -34,13 +34,13 @@
     },
     {
       "id": "warriorcompanion",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "name": "Warrior Companion",
       "about": "",
       "optional": false,
-      "file": "warriorcompanion-1.0.0.jar",
-      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/warriorcompanion-1.0.0/warriorcompanion-1.0.0.jar",
-      "sha256": "915eb0121569f4e7b62b8c15c653f3b9305133096643f9854e3cf935bab1c154",
+      "file": "warriorcompanion-1.2.0.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/warriorcompanion-1.2.0/warriorcompanion-1.2.0.jar",
+      "sha256": "b2a43938f6321b356ae0ed508205636ccd1aefe24f6ce8980ea0c410a9601b8f",
       "replaces": [
         "warriorcompanion-*.jar"
       ]
@@ -166,6 +166,22 @@
         {
           "path": "general|server|Enable Self Interaction",
           "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "The companions' names",
+      "file": "config/warriorcompanion/settings.cfg",
+      "set": [
+        {
+          "path": "server|name",
+          "value": "Krillin",
+          "add": "S"
+        },
+        {
+          "path": "server|bruteName",
+          "value": "Nappa",
+          "add": "S"
         }
       ]
     }

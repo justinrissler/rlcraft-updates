@@ -82,6 +82,8 @@ BACKPACKS = '''general {
 '''
 BACKPACKS_DONE = BACKPACKS.replace('Self Interaction"=false', 'Self Interaction"=true', 1)
 CONFIGS = ["config/quark.cfg", "config/wearablebackpacks.cfg"]
+NAMES = "config/warriorcompanion/settings.cfg"  # not in the throwaway profiles, so the updater makes it
+NAMES_NEW = 'server {\n    S:"%s"=%s\n}\n'.replace("server", '"server"')
 
 
 class Case(unittest.TestCase):
@@ -227,6 +229,29 @@ class UpdaterTest(Case):
         self.assertIsNone(self.marker())
         self.assertIn("testmod-1.0.1.jar", self.jars())
         self.assertEqual(self.quark(), text)
+
+    def test_missing_settings_are_added(self):
+        wanted = next(c for c in self.manifest["configs"] if c["file"] == NAMES)["set"]
+        self.assertEqual([w["path"] for w in wanted], ["server|name", "server|bruteName"])
+        first, second = (NAMES_NEW % (w["path"].split("|")[1], w["value"]) for w in wanted)
+        self.assertIn("is now", self.run_updater(profile=self.game))
+        file = self.game / NAMES
+        self.assertEqual(file.read_bytes().decode(), first + second)
+        self.assertIn("already up to date", self.run_updater(profile=self.game))
+        # From before the second one existed, with Windows line endings
+        old = "client {\n    B:showName=true\n}\n\nserver {\n    I:idleSeconds=240\n    S:name=Warrior\n}\n".replace("\n", "\r\n")
+        file.write_bytes(old.encode())
+        self.run_updater(profile=self.game)
+        self.assertEqual(file.read_bytes().decode(), old.replace("Warrior", wanted[0]["value"]) + second.replace("\n", "\r\n"))
+        self.assertIn(NAMES, self.backups())
+
+    def test_a_new_settings_file_is_taken_away_when_something_fails(self):
+        later = {"name": "Later", "file": "config/later.cfg", "set": [{"path": "a|b", "value": "1", "add": "I"}]}
+        self.manifest["configs"].append(later)
+        (self.game / "config/later.cfg").mkdir()  # can't be written
+        self.run_updater(profile=self.game, code=1)
+        self.assertFalse((self.game / NAMES).exists())
+        self.assertEqual(self.quark(), QUARK)
 
     def test_windows_line_endings_are_kept(self):
         (self.game / "config/quark.cfg").write_bytes(QUARK.replace("\n", "\r\n").encode("latin-1"))
