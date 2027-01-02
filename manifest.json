@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "update": 11,
+  "update": 12,
   "profileNeeds": [
     "config/quark.cfg",
     "mods/grapplemod-1.12.2-*.jar"
@@ -34,13 +34,13 @@
     },
     {
       "id": "warriorcompanion",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "name": "Warrior Companion",
       "about": "",
       "optional": false,
-      "file": "warriorcompanion-1.2.0.jar",
-      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/warriorcompanion-1.2.0/warriorcompanion-1.2.0.jar",
-      "sha256": "b2a43938f6321b356ae0ed508205636ccd1aefe24f6ce8980ea0c410a9601b8f",
+      "file": "warriorcompanion-1.2.1.jar",
+      "url": "https://github.com/justinrissler/rlcraft-updates/releases/download/warriorcompanion-1.2.1/warriorcompanion-1.2.1.jar",
+      "sha256": "bb91b38d16d6606c99be6a31622ff809084d328049a25348b894819b7ec69767",
       "replaces": [
         "warriorcompanion-*.jar"
       ]
